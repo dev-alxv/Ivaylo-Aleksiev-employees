@@ -39,6 +39,33 @@ export class DataService {
         return results;
     }
 
+    public groupEmployeePairs(rows: RecordRow[]): PairResult[] | null {
+
+        if (!rows || rows.length === 0) return null;
+
+        const results: PairResult[] = [];
+
+        // group by projectId
+        const projects: Map<number, RecordRow[]> = this.groupByProject(rows);
+
+        // compare every pair in a project
+        const pairs: Map<string, { emp1: number; emp2: number; total: number; projects: Map<number, number> }> = this.compareProjectEmployess(projects);
+
+        for (const pair of pairs.values()) {
+
+            const result: PairResult = {
+                emp1: pair.emp1,
+                emp2: pair.emp2,
+                totalDays: pair.total,
+                projects: Array.from(pair.projects.entries()).map(([pid, days]) => ({ projectId: pid, days }))
+            }
+
+            results.push(result);
+        }
+
+        return results.sort((a, b) => b.totalDays - a.totalDays);
+    }
+
     private groupByProject(rows: RecordRow[]): Map<number, RecordRow[]> {
 
         const projects = new Map<number, RecordRow[]>();

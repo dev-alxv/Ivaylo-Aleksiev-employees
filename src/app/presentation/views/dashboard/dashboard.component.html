@@ -15,9 +15,11 @@
 
 			@if (employeeResult()) {
 
+			<h2>The Longest period</h2>
 			<div><strong>Employees:</strong> {{ employeeResult()?.emp1 }}, {{ employeeResult()?.emp2 }}</div>
 			<div><strong>Total days together:</strong> {{ employeeResult()?.totalDays }}</div>
 
+			<h2>Common Projects List</h2>
 			<table mat-table [dataSource]="dataSource()" class="mat-elevation-z8">
 
 				<!-- empId1 Column -->

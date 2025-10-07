@@ -57,8 +57,9 @@ export class DashboardComponent {
 
     const recodRows: RecordRow[] = this.csvService.parseCsv(this.fileContent);
     const result: PairResult | null = this.dataService.findLongestPair(recodRows);
+    const resultGroup: PairResult[] | null = this.dataService.groupEmployeePairs(recodRows);
 
-    if (result) this.ELEMENT_DATA.set([result]);
+    if (resultGroup) this.ELEMENT_DATA.set(resultGroup);
 
     this.employeeResult.set(result);
   }
