@@ -1,0 +1,58 @@
+<main class="main">
+	<div class="content">
+
+		<div class="heading">
+			<h1>Welcome to {{ title() }}</h1>
+			<h2>Find pair of employees with longest common work time</h2>
+		</div>
+
+		<div class="file-select">
+			<ultra-file-upload (startProcessingData)="processSelectedFile($event)"
+				(clearFile)="clearFileEvent()"></ultra-file-upload>
+		</div>
+
+		<div class="results">
+
+			@if (employeeResult()) {
+
+			<div><strong>Employees:</strong> {{ employeeResult()?.emp1 }}, {{ employeeResult()?.emp2 }}</div>
+			<div><strong>Total days together:</strong> {{ employeeResult()?.totalDays }}</div>
+
+			<table mat-table [dataSource]="dataSource()" class="mat-elevation-z8">
+
+				<!-- empId1 Column -->
+				<ng-container matColumnDef="empId1">
+					<th mat-header-cell *matHeaderCellDef> Employee ID #1 </th>
+					<td mat-cell *matCellDef="let element"> {{ element.emp1 }} </td>
+				</ng-container>
+
+				<!-- empId2 Column -->
+				<ng-container matColumnDef="empId2">
+					<th mat-header-cell *matHeaderCellDef> Employee ID #2 </th>
+					<td mat-cell *matCellDef="let element"> {{ element.emp2 }} </td>
+				</ng-container>
+
+				<!-- prjId Column -->
+				<ng-container matColumnDef="prjId">
+					<th mat-header-cell *matHeaderCellDef> Project ID </th>
+					<td mat-cell *matCellDef="let element">
+
+						@for (project of element.projects; let i = $index; track i) {
+						{{ project.projectId }}
+						}
+					</td>
+				</ng-container>
+
+				<!-- daysWorked Column -->
+				<ng-container matColumnDef="daysWorked">
+					<th mat-header-cell *matHeaderCellDef> Days worked </th>
+					<td mat-cell *matCellDef="let element"> {{ element.totalDays }} </td>
+				</ng-container>
+
+				<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+				<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+			</table>
+			}
+		</div>
+	</div>
+</main>

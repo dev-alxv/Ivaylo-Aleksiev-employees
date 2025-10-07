@@ -1,0 +1,24 @@
+<div class="wrapper">
+
+    <div class="file-select">
+
+        <button matButton="outlined" color="primary" (click)="chooseFile()">
+            <mat-icon>add</mat-icon>Choose File
+        </button>
+        <input #fileUpload type="file" class="input-fileupload--hidden" (change)="onFileSelected($event.target.files)"
+            [(ngModel)]="inputFileName">
+
+        @if (file) {
+        <div class="file-container">
+            <span>{{ file.name }}</span>
+            <button matIconButton color="primary" (click)="removeFile()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+        }
+    </div>
+
+    <button class="process" matButton="outlined" color="primary" [disabled]="!file" (click)="processData($event)">
+        Process Data
+    </button>
+</div>
