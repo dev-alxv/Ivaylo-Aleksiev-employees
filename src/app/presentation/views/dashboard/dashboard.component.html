@@ -41,7 +41,7 @@
 
 						@for (project of element.projects; let i = $index; track i) {
 						{{ project.projectId }}
-						}
+						@if(i < 1 && element.projects.length> 1) { , } }
 					</td>
 				</ng-container>
 
